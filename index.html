@@ -1,0 +1,1491 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Берёзово — память Севера. История, интерактивная карта, фотогалерея и объекты культурного наследия пгт Берёзово, Югра.">
+<title>Берёзово — память Севера | Путеводитель по наследию</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap');
+
+:root {
+  --ink: #162927;
+  --muted: #5d706a;
+  --cream: #f4f1e8;
+  --paper: #fffdf8;
+  --green: #244b42;
+  --green-dark: #132d2b;
+  --gold: #c18743;
+  --gold-light: #e8d4b0;
+  --line: #e2ded2;
+  --shadow: 0 14px 34px rgba(19, 45, 43, 0.08);
+  --shadow-hover: 0 22px 48px rgba(19, 45, 43, 0.15);
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: 'Manrope', Arial, sans-serif;
+  line-height: 1.6;
+}
+a { color: inherit; text-decoration: none; }
+button, input { font: inherit; }
+img { display: block; max-width: 100%; }
+
+.wrap {
+  width: min(1180px, calc(100% - 40px));
+  margin: 0 auto;
+}
+
+/* Header */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: rgba(19, 45, 43, 0.96);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  color: #fff;
+}
+.nav {
+  height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  font-size: 14px;
+}
+.brand-crest {
+  width: 40px;
+  height: 44px;
+  border-radius: 6px 6px 20px 20px;
+  background: linear-gradient(145deg, #2b5a4f, #173633);
+  border: 1.5px solid var(--gold-light);
+  display: grid;
+  place-items: center;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 20px;
+  color: var(--gold-light);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+.brand-sub {
+  display: block;
+  font-weight: 500;
+  opacity: 0.72;
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  margin-top: 2px;
+}
+.navlinks {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+.navlinks a {
+  opacity: 0.85;
+  padding: 6px 0;
+  position: relative;
+  transition: 0.2s;
+}
+.navlinks a:hover {
+  opacity: 1;
+  color: var(--gold-light);
+}
+.navlinks a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 1.5px;
+  background: var(--gold-light);
+  transition: width 0.25s;
+}
+.navlinks a:hover::after { width: 100%; }
+
+.burger {
+  display: none;
+  background: none;
+  border: 1px solid rgba(255,255,255,0.25);
+  color: #fff;
+  padding: 8px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+/* Hero */
+.hero {
+  min-height: 590px;
+  display: flex;
+  align-items: center;
+  color: #fff;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(120deg, #0f2928 0%, #1d463f 54%, #496658 100%);
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 78% 28%, rgba(216, 195, 155, 0.24), transparent 42%),
+    linear-gradient(180deg, rgba(13, 36, 35, 0.2) 0%, rgba(13, 36, 35, 0.72) 100%);
+}
+.hero-art {
+  position: absolute;
+  right: -2%;
+  bottom: 0;
+  width: 66%;
+  height: 75%;
+  opacity: 0.82;
+  pointer-events: none;
+}
+.hero .wrap {
+  position: relative;
+  z-index: 1;
+  padding: 72px 0;
+}
+.eyebrow {
+  display: inline-block;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold-light);
+  font-weight: 700;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(232, 212, 176, 0.28);
+  padding: 6px 14px;
+  border-radius: 30px;
+}
+.hero h1 {
+  font: 600 clamp(46px, 7vw, 88px)/1.02 'Playfair Display', Georgia, serif;
+  max-width: 740px;
+  margin: 22px 0 20px;
+  letter-spacing: -0.03em;
+}
+.hero p {
+  max-width: 560px;
+  color: #e4ece6;
+  font-size: 16px;
+  line-height: 1.75;
+  margin: 0 0 34px;
+}
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--gold-light);
+  color: var(--green-dark);
+  padding: 15px 24px;
+  border-radius: 4px;
+  font-weight: 800;
+  font-size: 12px;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  transition: 0.22s;
+  border: none;
+  cursor: pointer;
+}
+.btn:hover {
+  background: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(0,0,0,0.2);
+}
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  color: #fff;
+  padding: 14px 22px;
+  border-radius: 4px;
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  transition: 0.22s;
+}
+.btn-outline:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: #fff;
+}
+
+/* Stats Bar */
+.stats {
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+}
+.stats-inner {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding: 28px 0;
+}
+.stat {
+  padding: 0 26px;
+  border-right: 1px solid var(--line);
+}
+.stat:first-child { padding-left: 0; }
+.stat:last-child { border: 0; }
+.stat b {
+  font: 600 30px 'Playfair Display', Georgia, serif;
+  color: var(--green);
+  display: block;
+}
+.stat span {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* Sections */
+section { padding: 84px 0; }
+.kicker {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--gold);
+  font-weight: 800;
+}
+.section-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 30px;
+  margin-bottom: 36px;
+}
+.section-top h2, .history h2 {
+  font: 600 clamp(32px, 4vw, 48px)/1.12 'Playfair Display', Georgia, serif;
+  margin: 10px 0 0;
+  letter-spacing: -0.02em;
+}
+.section-top p {
+  max-width: 400px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.7;
+  margin: 0;
+}
+
+/* Interactive Map */
+.map-section {
+  background: var(--cream);
+  padding-bottom: 50px;
+}
+.map-banner {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+.map-toolbar {
+  padding: 16px 24px;
+  background: var(--green-dark);
+  color: #fff;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.map-hint {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  color: #e6eee8;
+}
+.pulse-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--gold-light);
+  box-shadow: 0 0 0 4px rgba(232, 212, 176, 0.25);
+  flex-shrink: 0;
+}
+.map-ext-link {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--gold-light);
+  border: 1px solid rgba(232, 212, 176, 0.4);
+  padding: 7px 14px;
+  border-radius: 4px;
+  transition: 0.2s;
+}
+.map-ext-link:hover {
+  background: var(--gold-light);
+  color: var(--green-dark);
+}
+.map-frame-wrap {
+  position: relative;
+  width: 100%;
+  height: 520px;
+  background: #e8ece8;
+}
+.map-frame-wrap iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+/* History */
+.history {
+  background: var(--paper);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.history-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 64px;
+  align-items: start;
+}
+.history-intro p {
+  font-size: 15px;
+  line-height: 1.85;
+  color: var(--muted);
+  margin: 18px 0 0;
+}
+.history-highlight {
+  margin-top: 24px;
+  padding: 20px 22px;
+  background: var(--cream);
+  border-left: 3px solid var(--gold);
+  border-radius: 0 6px 6px 0;
+  font-size: 14px;
+  color: var(--ink);
+}
+.timeline {
+  border-left: 2px solid #cbd6cc;
+  padding-left: 30px;
+  margin-top: 12px;
+}
+.event {
+  position: relative;
+  padding: 0 0 28px;
+}
+.event:last-child { padding-bottom: 0; }
+.event::before {
+  content: "";
+  position: absolute;
+  left: -37px;
+  top: 5px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--gold);
+  border: 3px solid var(--paper);
+  box-shadow: 0 0 0 1.5px #cbd6cc;
+}
+.event b {
+  font: 600 24px 'Playfair Display', Georgia, serif;
+  color: var(--green);
+}
+.event p {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* Catalog */
+.catalog { background: var(--cream); }
+.controls-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+.filters {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.filter {
+  border: 1px solid #d1d5ca;
+  background: var(--paper);
+  color: var(--muted);
+  padding: 10px 16px;
+  border-radius: 30px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+.filter.active, .filter:hover {
+  background: var(--green);
+  border-color: var(--green);
+  color: #fff;
+}
+.search {
+  position: relative;
+  min-width: 280px;
+  flex: 1;
+  max-width: 340px;
+}
+.search input {
+  width: 100%;
+  border: 1px solid #d1d5ca;
+  background: var(--paper);
+  padding: 11px 16px 11px 40px;
+  outline: none;
+  border-radius: 30px;
+  font-size: 13px;
+  transition: border-color 0.2s;
+}
+.search input:focus { border-color: var(--green); }
+.search svg {
+  position: absolute;
+  left: 14px;
+  top: 12px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+.card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+  transition: transform 0.25s, box-shadow 0.25s;
+  display: flex;
+  flex-direction: column;
+  min-height: 390px;
+}
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-hover);
+}
+.card-visual {
+  height: 195px;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #275147, #5c7c6f);
+}
+.card:nth-child(4n+2) .card-visual { background: linear-gradient(135deg, #7c6747, #b39870); }
+.card:nth-child(4n+3) .card-visual { background: linear-gradient(135deg, #2c4c54, #638589); }
+.card:nth-child(4n) .card-visual { background: linear-gradient(135deg, #4f5d47, #8b9678); }
+
+.card-visual.has-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0,0,0,0.05) 45%, rgba(16, 36, 34, 0.68) 100%);
+  pointer-events: none;
+}
+.card-visual img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 25%;
+  transition: transform 0.45s ease;
+}
+.card:hover .card-visual img {
+  transform: scale(1.06);
+}
+.card-visual:not(.has-photo)::before {
+  content: "";
+  position: absolute;
+  width: 190px;
+  height: 190px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 50%;
+  right: -35px;
+  top: -85px;
+}
+.visual-no {
+  position: absolute;
+  right: 16px;
+  bottom: 8px;
+  z-index: 2;
+  font: 600 44px 'Playfair Display', Georgia, serif;
+  color: rgba(255, 255, 255, 0.42);
+  line-height: 1;
+}
+.visual-symbol {
+  position: absolute;
+  left: 22px;
+  bottom: 16px;
+  font: 42px Georgia, serif;
+  color: #fff;
+  text-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+}
+.photo-badge {
+  position: absolute;
+  left: 14px;
+  top: 14px;
+  z-index: 2;
+  background: rgba(19, 45, 43, 0.78);
+  backdrop-filter: blur(4px);
+  color: var(--gold-light);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 4px;
+}
+
+.card-body {
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+.tag {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--gold);
+  font-weight: 800;
+}
+.card h3 {
+  font: 600 21px/1.25 'Playfair Display', Georgia, serif;
+  margin: 8px 0 10px;
+}
+.card .desc {
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--muted);
+  margin: 0 0 18px;
+}
+.card-foot {
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: center;
+}
+.address {
+  font-size: 11px;
+  color: #6d7c75;
+  line-height: 1.45;
+}
+.details {
+  border: 1px solid var(--green);
+  background: transparent;
+  color: var(--green);
+  padding: 7px 12px;
+  border-radius: 4px;
+  font-weight: 700;
+  font-size: 11px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: 0.2s;
+}
+.details:hover {
+  background: var(--green);
+  color: #fff;
+}
+.empty {
+  grid-column: 1 / -1;
+  text-align: center;
+  color: var(--muted);
+  padding: 50px;
+  background: var(--paper);
+  border-radius: 8px;
+}
+.more-wrap {
+  text-align: center;
+  margin-top: 34px;
+}
+.btn-more {
+  background: var(--green);
+  color: #fff;
+  border: none;
+  padding: 14px 28px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: 0.2s;
+}
+.btn-more:hover {
+  background: var(--green-dark);
+  transform: translateY(-2px);
+}
+
+/* Historical Figures */
+.people {
+  background: var(--paper);
+  border-top: 1px solid var(--line);
+}
+.people-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+.person-card {
+  background: var(--cream);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  transition: 0.2s;
+}
+.person-card:hover {
+  border-color: var(--gold);
+  box-shadow: var(--shadow);
+}
+.person-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+.person-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--green);
+  color: var(--gold-light);
+  display: grid;
+  place-items: center;
+  font: 600 18px 'Playfair Display', Georgia, serif;
+  flex-shrink: 0;
+}
+.person-card h3 {
+  font: 600 19px/1.25 'Playfair Display', Georgia, serif;
+  margin: 0;
+}
+.person-years {
+  font-size: 12px;
+  color: var(--gold);
+  font-weight: 700;
+  margin-top: 3px;
+}
+.person-card p {
+  font-size: 13px;
+  line-height: 1.68;
+  color: var(--muted);
+  margin: 0;
+}
+
+/* Photo Gallery (inspired by reference) */
+.gallery-section {
+  background: var(--cream);
+  border-top: 1px solid var(--line);
+}
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+.gallery-item {
+  position: relative;
+  height: 250px;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: var(--green-dark);
+  cursor: pointer;
+  box-shadow: var(--shadow);
+}
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 25%;
+  transition: transform 0.4s ease;
+}
+.gallery-item:hover img {
+  transform: scale(1.06);
+}
+.gallery-caption {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 28px 16px 14px;
+  background: linear-gradient(180deg, transparent, rgba(14, 34, 32, 0.9));
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* Note Banner */
+.note {
+  background: linear-gradient(120deg, #1b3f38, #2b594e);
+  color: #fff;
+  padding: 64px 0;
+}
+.note-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 35px;
+}
+.note .kicker { color: var(--gold-light); }
+.note h2 {
+  font: 600 36px 'Playfair Display', Georgia, serif;
+  margin: 8px 0 0;
+}
+.note p {
+  color: #dce6e0;
+  font-size: 14px;
+  line-height: 1.8;
+  max-width: 580px;
+  margin: 0;
+}
+
+/* Sources & Footer */
+.sources {
+  background: var(--paper);
+  padding: 46px 0;
+  border-top: 1px solid var(--line);
+}
+.sources h3 {
+  font: 600 22px 'Playfair Display', Georgia, serif;
+  margin: 0 0 18px;
+}
+.source-links {
+  display: flex;
+  gap: 12px 22px;
+  flex-wrap: wrap;
+}
+.source-links a {
+  font-size: 12px;
+  color: var(--green);
+  background: var(--cream);
+  padding: 7px 14px;
+  border-radius: 4px;
+  border: 1px solid var(--line);
+  transition: 0.2s;
+}
+.source-links a:hover {
+  background: var(--green);
+  color: #fff;
+  border-color: var(--green);
+}
+
+footer {
+  background: var(--green-dark);
+  color: #d9e1d8;
+  padding: 28px 0;
+  font-size: 12px;
+}
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  align-items: center;
+}
+.footer-note { color: #9db0a5; }
+
+/* Back to Top */
+.to-top {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--green);
+  color: #fff;
+  border: 1px solid rgba(255,255,255,0.2);
+  font-size: 18px;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+  opacity: 0;
+  pointer-events: none;
+  transition: 0.25s;
+  z-index: 25;
+}
+.to-top.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+.to-top:hover { background: var(--gold); }
+
+/* Modal & Lightbox */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(11, 33, 31, 0.84);
+  backdrop-filter: blur(4px);
+  z-index: 40;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+.modal.open { display: flex; }
+.modal-box {
+  background: var(--paper);
+  max-width: 680px;
+  width: 100%;
+  max-height: 88vh;
+  overflow: auto;
+  padding: 32px;
+  border-radius: 10px;
+  position: relative;
+  box-shadow: 0 24px 60px rgba(0,0,0,0.35);
+}
+.modal-photo {
+  width: 100%;
+  max-height: 320px;
+  object-fit: cover;
+  object-position: center 25%;
+  border-radius: 6px;
+  margin-bottom: 18px;
+  display: none;
+}
+.modal-photo.visible { display: block; }
+.close {
+  position: absolute;
+  right: 16px;
+  top: 14px;
+  z-index: 5;
+  border: 0;
+  background: var(--paper);
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+  color: var(--ink);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+.close:hover { background: var(--gold-light); }
+.modal-box h2 {
+  font: 600 30px/1.15 'Playfair Display', Georgia, serif;
+  margin: 8px 34px 8px 0;
+}
+.modal-box .meta {
+  font-size: 12px;
+  color: var(--gold);
+  font-weight: 800;
+  margin-bottom: 16px;
+}
+.modal-box p {
+  font-size: 14px;
+  line-height: 1.85;
+  color: var(--ink);
+}
+.modal-footer {
+  margin-top: 22px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.modal-box .place {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--green);
+}
+.modal-map-btn {
+  font-size: 12px;
+  font-weight: 700;
+  background: var(--green);
+  color: #fff;
+  padding: 8px 14px;
+  border-radius: 4px;
+}
+
+/* Lightbox for Gallery */
+.lightbox-box {
+  max-width: 900px;
+  text-align: center;
+  background: transparent;
+  box-shadow: none;
+  padding: 0;
+}
+.lightbox-box img {
+  max-height: 78vh;
+  margin: 0 auto;
+  border-radius: 8px;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+}
+.lightbox-caption {
+  color: #fff;
+  margin-top: 14px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+/* Responsive */
+@media (max-width: 920px) {
+  .history-grid { grid-template-columns: 1fr; gap: 36px; }
+  .cards, .people-grid, .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+  .section-top { align-items: flex-start; flex-direction: column; }
+  .hero-art { width: 92%; opacity: 0.42; }
+}
+@media (max-width: 760px) {
+  .navlinks {
+    display: none;
+    position: absolute;
+    top: 76px;
+    left: 0;
+    right: 0;
+    background: var(--green-dark);
+    flex-direction: column;
+    padding: 18px 20px;
+    gap: 14px;
+    border-bottom: 1px solid rgba(255,255,255,0.15);
+  }
+  .navlinks.open { display: flex; }
+  .burger { display: block; }
+}
+@media (max-width: 600px) {
+  .wrap { width: min(100% - 28px, 1180px); }
+  .hero { min-height: 540px; }
+  .stats-inner { grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  .stat { padding: 0 10px !important; border: 0; }
+  .stat:nth-child(odd) { padding-left: 0 !important; }
+  section { padding: 62px 0; }
+  .cards, .people-grid, .gallery-grid { grid-template-columns: 1fr; }
+  .card { min-height: 0; }
+  .search { max-width: none; width: 100%; }
+  .map-frame-wrap { height: 390px; }
+  .note-inner, .footer-inner { align-items: flex-start; flex-direction: column; }
+  .modal-box { padding: 24px 18px; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#">
+      <span class="brand-crest">Б</span>
+      <span>БЕРЁЗОВО<span class="brand-sub">Память Севера · Югра</span></span>
+    </a>
+    <button class="burger" id="burger" aria-label="Меню">☰</button>
+    <nav class="navlinks" id="navlinks">
+      <a href="#map">Карта</a>
+      <a href="#history">О посёлке</a>
+      <a href="#places">Памятники</a>
+      <a href="#people">Личности</a>
+      <a href="#gallery">Фотогалерея</a>
+      <a href="#sources">Источники</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- Hero -->
+  <section class="hero">
+    <svg class="hero-art" viewBox="0 0 900 500" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+      <path d="M0 300 Q120 250 230 290 T450 275 T680 300 T900 265 V500 H0Z" fill="#a4b5a1" opacity=".22"/>
+      <path d="M0 355 Q180 300 340 340 T650 320 T900 345 V500 H0Z" fill="#c7c6a5" opacity=".22"/>
+      <path d="M0 420 Q160 360 330 400 T650 390 T900 410 V500 H0Z" fill="#e0d5b7" opacity=".2"/>
+      <g fill="none" stroke="#e4ddc6" stroke-width="2" opacity=".55">
+        <path d="M70 370V170l40-45 40 45v200M110 125V60M94 89h32M240 380V210l45-40 45 40v170M285 170V100M268 130h34M510 365V210l36-35 36 35v155M546 175V110M530 140h32"/>
+        <path d="M55 370h120M225 380h125M495 365h105"/>
+      </g>
+      <g fill="#d5c8a5" opacity=".5">
+        <path d="M110 50l-10 15h20zM285 90l-10 15h20zM546 100l-10 15h20z"/>
+      </g>
+      <path d="M0 455 Q130 430 260 452 T520 450 T900 440" stroke="#e5dfc9" stroke-width="2" fill="none" opacity=".5"/>
+    </svg>
+    <div class="wrap">
+      <div class="eyebrow">Югра · Северная Сосьва · Основан в 1593 году</div>
+      <h1>Берёзово.<br>Память Севера.</h1>
+      <p>Интерактивный путеводитель по четырём столетиям истории — от древнего городища и деревянного зодчества до памятников государственным деятелям, героям войны, рыбакам и первооткрывателям сибирского газа.</p>
+      <div class="hero-actions">
+        <a class="btn" href="#map">Открыть карту объектов <span>↗</span></a>
+        <a class="btn-outline" href="#places">Каталог (19 мест)</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <div class="stats">
+    <div class="wrap stats-inner">
+      <div class="stat"><b>1593</b><span>год основания Берёзова</span></div>
+      <div class="stat"><b>XVIII век</b><span>эпоха известных ссыльных</span></div>
+      <div class="stat"><b>1953</b><span>первый газовый фонтан Сибири</span></div>
+      <div class="stat"><b>19 мест</b><span>объектов культурного наследия</span></div>
+    </div>
+  </div>
+
+  <!-- Interactive Map -->
+  <section class="map-section" id="map">
+    <div class="wrap">
+      <div class="section-top">
+        <div>
+          <div class="kicker">01 / Интерактивная карта</div>
+          <h2>Объекты Берёзово на карте</h2>
+        </div>
+        <p>Изучайте расположение исторических памятников, храмов и старинных зданий на карте посёлка.</p>
+      </div>
+
+      <div class="map-banner">
+        <div class="map-toolbar">
+          <div class="map-hint">
+            <span class="pulse-dot"></span>
+            <span>Кликните по маркеру на карте, чтобы увидеть информацию об объекте</span>
+          </div>
+          <a class="map-ext-link" href="https://yandex.ru/maps/?ll=65.056009%2C63.934322&mode=usermaps&source=constructorLink&um=constructor%3Afb9a7c174cf54b9a68f5f23b7ae74392a217a3714856475b29cee9ba036f520d&z=14" target="_blank" rel="noopener">Открыть в Яндекс.Картах ↗</a>
+        </div>
+        <div class="map-frame-wrap">
+          <iframe
+            src="https://yandex.ru/map-widget/v1/?um=constructor%3Afb9a7c174cf54b9a68f5f23b7ae74392a217a3714856475b29cee9ba036f520d&amp;source=constructor"
+            title="Интерактивная карта объектов культурного наследия Берёзово"
+            loading="lazy"
+            allowfullscreen>
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- History -->
+  <section class="history" id="history">
+    <div class="wrap history-grid">
+      <div class="history-intro">
+        <div class="kicker">02 / О посёлке</div>
+        <h2>Городок на<br>северной реке</h2>
+        <p>Берёзово — один из старейших населённых пунктов Югры. Основанный в 1593 году как русский укреплённый город-острог, он стал важнейшим форпостом освоения Сибирского Севера и торговым центром Обского Приобья.</p>
+        <p>Поселение возникло на высоком берегу Северной Сосьвы, на месте древнего хантыйского городка Сугмут-вош («Берёзовый городок»). В XVIII веке суровый северный край стал местом ссылки крупнейших государственных деятелей Российской империи — Александра Меншикова, Андрея Остермана и князей Долгоруковых.</p>
+        <div class="history-highlight">
+          Сегодня археологические памятники, каменные храмы конца XVIII века, деревянные мосты на ряжах и мемориалы первопроходцам бережно хранят память о разных эпохах развития края.
+        </div>
+      </div>
+      <div class="timeline">
+        <div class="event">
+          <b>1593</b>
+          <p>Основание Берёзова отрядом воеводы Никифора Траханиотова как русского укреплённого города на месте поселения Сугмут-вош.</p>
+        </div>
+        <div class="event">
+          <b>1728–1747</b>
+          <p>Эпоха знаменитых ссыльных: в Берёзове провели последние годы жизни сподвижник Петра I А. Д. Меншиков, вице-канцлер А. И. Остерман и члены семьи князей Долгоруковых.</p>
+        </div>
+        <div class="event">
+          <b>1941–1945</b>
+          <p>Вклад жителей в Победу в Великой Отечественной войне: рыбодобыча, работа в тылу и героизм земляков на фронте, среди которых Герой Советского Союза Г. Е. Собянин.</p>
+        </div>
+        <div class="event">
+          <b>21 сентября 1953</b>
+          <p>На скважине Р-1 ударил первый в Западной Сибири мощный газовый фонтан, положивший начало освоению нефтегазовой провинции.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Catalog -->
+  <section class="catalog" id="places">
+    <div class="wrap">
+      <div class="section-top">
+        <div>
+          <div class="kicker">03 / Путеводитель</div>
+          <h2>Памятники истории и наследие</h2>
+        </div>
+        <p>Выберите категорию или воспользуйтесь поиском, чтобы изучить исторические территории, храмы, деревянное зодчество и мемориалы.</p>
+      </div>
+
+      <div class="controls-bar">
+        <div class="filters" id="filters">
+          <button class="filter active" data-filter="Все">Все места (19)</button>
+          <button class="filter" data-filter="Объекты культурного наследия">Исторические места</button>
+          <button class="filter" data-filter="Исторические здания и сооружения">Старинные здания</button>
+          <button class="filter" data-filter="Памятники архитектуры">Архитектура</button>
+          <button class="filter" data-filter="Исторические и памятные места">Памятники</button>
+        </div>
+        <div class="search">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#718078" stroke-width="2">
+            <circle cx="11" cy="11" r="7"/>
+            <path d="m20 20-4-4"/>
+          </svg>
+          <input id="search" type="search" placeholder="Найти место, век или улицу…">
+        </div>
+      </div>
+
+      <div class="cards" id="cards"></div>
+      <div class="more-wrap" id="moreWrap">
+        <button class="btn-more" id="toggleMore">Показать все объекты</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Historical Figures -->
+  <section class="people" id="people">
+    <div class="wrap">
+      <div class="section-top">
+        <div>
+          <div class="kicker">04 / Судьбы и имена</div>
+          <h2>Памятные личности</h2>
+        </div>
+        <p>Люди, чьи имена и судьбы неразрывно связаны с историей Берёзова — от государственных деятелей XVIII века до героев Великой Отечественной войны.</p>
+      </div>
+
+      <div class="people-grid">
+        <article class="person-card">
+          <div class="person-head">
+            <div class="person-avatar">АМ</div>
+            <div>
+              <h3>Меншиков Александр Данилович</h3>
+              <div class="person-years">1673 — 1729</div>
+            </div>
+          </div>
+          <p>Ближайший сподвижник Петра I, генералиссимус и светлейший князь. После дворцовых интриг в 1728 году был сослан с семьёй в Берёзов, где своими руками рубил деревянную церковь и скончался в ноябре 1729 года.</p>
+        </article>
+
+        <article class="person-card">
+          <div class="person-head">
+            <div class="person-avatar">ММ</div>
+            <div>
+              <h3>Меншикова Мария Александровна</h3>
+              <div class="person-years">1711 — 1729</div>
+            </div>
+          </div>
+          <p>Старшая дочь А. Д. Меншикова, бывшая невеста императора Петра II. Разделила с отцом тяготы сибирской ссылки и ушла из жизни в Берёзове в возрасте 18 лет.</p>
+        </article>
+
+        <article class="person-card">
+          <div class="person-head">
+            <div class="person-avatar">АО</div>
+            <div>
+              <h3>Остерман Андрей Иванович</h3>
+              <div class="person-years">1686 — 1747</div>
+            </div>
+          </div>
+          <p>Выдающийся российский дипломат и вице-канцлер. После восшествия на престол Елизаветы Петровны в 1741 году был приговорён к пожизненной ссылке в Берёзов, где провёл последние годы.</p>
+        </article>
+
+        <article class="person-card">
+          <div class="person-head">
+            <div class="person-avatar">КД</div>
+            <div>
+              <h3>Князья Долгоруковы</h3>
+              <div class="person-years">Ссылка 1730–1740-х гг.</div>
+            </div>
+          </div>
+          <p>Князь Алексей Григорьевич Долгоруков и его семья были сосланы в Берёзов при Анне Иоанновне после дела о подложном завещании Петра II. В посёлке установлен памятный знак в их честь.</p>
+        </article>
+
+        <article class="person-card">
+          <div class="person-head">
+            <div class="person-avatar">ГС</div>
+            <div>
+              <h3>Собянин Гавриил Епифанович</h3>
+              <div class="person-years">1896 — 1944</div>
+            </div>
+          </div>
+          <p>Герой Советского Союза, легендарный снайпер Великой Отечественной войны. Жил в Берёзове с 1918 года, ушёл на фронт добровольцем и погиб в боях за освобождение Прибалтики.</p>
+        </article>
+
+        <article class="person-card">
+          <div class="person-head">
+            <div class="person-avatar">КД</div>
+            <div>
+              <h3>Добровольский Ксенофонт Васильевич</h3>
+              <div class="person-years">XIX век</div>
+            </div>
+          </div>
+          <p>Берёзовский купец, промышленник, почётный мировой судья и меценат. Построил в 1876 году знаменитую городскую усадьбу на улице Собянина, сохранившуюся как памятник архитектуры.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Photo Gallery -->
+  <section class="gallery-section" id="gallery">
+    <div class="wrap">
+      <div class="section-top">
+        <div>
+          <div class="kicker">05 / Архив и виды</div>
+          <h2>Фотогалерея памятников</h2>
+        </div>
+        <p>Нажмите на любую фотографию, чтобы рассмотреть памятник в увеличенном формате.</p>
+      </div>
+
+      <div class="gallery-grid" id="galleryGrid">
+        <div class="gallery-item" data-src="images/gas-pioneers.jpg" data-caption="Памятник первооткрывателям газа Западной Сибири">
+          <img src="images/gas-pioneers.jpg" alt="Памятник первооткрывателям газа Западной Сибири" loading="lazy">
+          <div class="gallery-caption">Памятник первооткрывателям газа Западной Сибири</div>
+        </div>
+        <div class="gallery-item" data-src="images/well-r1.jpg" data-caption="Мемориальный комплекс «Скважина Р-1»">
+          <img src="images/well-r1.jpg" alt="Скважина Р-1" loading="lazy">
+          <div class="gallery-caption">Мемориальный комплекс «Скважина Р-1»</div>
+        </div>
+        <div class="gallery-item" data-src="images/menshikov.jpg" data-caption="Памятник А. Д. Меншикову в Историческом сквере">
+          <img src="images/menshikov.jpg" alt="Памятник А. Д. Меншикову" loading="lazy">
+          <div class="gallery-caption">Памятник А. Д. Меншикову</div>
+        </div>
+        <div class="gallery-item" data-src="images/fisherman.jpg" data-caption="Памятник рыбакам Берёзовского района">
+          <img src="images/fisherman.jpg" alt="Памятник рыбакам Берёзовского района" loading="lazy">
+          <div class="gallery-caption">Памятник рыбакам Берёзовского района</div>
+        </div>
+        <div class="gallery-item" data-src="images/sobyanin.jpg" data-caption="Памятник Герою Советского Союза Г. Е. Собянину">
+          <img src="images/sobyanin.jpg" alt="Памятник Г. Е. Собянину" loading="lazy">
+          <div class="gallery-caption">Памятник Герою СССР Г. Е. Собянину</div>
+        </div>
+        <div class="gallery-item" data-src="images/ww2-memorial.jpg" data-caption="Мемориал «Скорбящая мать» в Парке Победы">
+          <img src="images/ww2-memorial.jpg" alt="Мемориал ВОВ Скорбящая мать" loading="lazy">
+          <div class="gallery-caption">Мемориал «Скорбящая мать»</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Note -->
+  <section class="note">
+    <div class="wrap note-inner">
+      <div>
+        <div class="kicker">06 / Бережно к прошлому</div>
+        <h2>История рядом</h2>
+      </div>
+      <p>Каждая улица и каждый памятник рассказывают свою часть истории Берёзова. Прогулка по старой части посёлка помогает увидеть, как переплелись судьбы людей, северное зодчество и большие события Сибири.</p>
+    </div>
+  </section>
+
+  <!-- Sources -->
+  <section class="sources" id="sources">
+    <div class="wrap">
+      <h3>Информационные источники</h3>
+      <div class="source-links">
+        <a href="https://visitugra.ru/" target="_blank" rel="noopener">Visit Ugra</a>
+        <a href="https://nasledie.admhmao.ru/" target="_blank" rel="noopener">Наследие Югры</a>
+        <a href="https://kartarf.ru/dostoprimechatelnosti" target="_blank" rel="noopener">Достопримечательности</a>
+        <a href="https://sobory.ru/article/?object=11031" target="_blank" rel="noopener">Соборы России</a>
+        <a href="https://voronov-yuri.livejournal.com/45735.html" target="_blank" rel="noopener">Материалы Юрия Воронова</a>
+        <a href="https://berezovo.ru/city/turizm/pamyatniki/obekty-kulturnogo-naslediya-pamyatniki-gradostroitelstva-i-arkhitektury.php" target="_blank" rel="noopener">Администрация Берёзовского района</a>
+        <a href="https://www.tourister.ru/responses/id_42410" target="_blank" rel="noopener">Tourister</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <span>БЕРЁЗОВО · ПАМЯТЬ СЕВЕРА</span>
+    <span class="footer-note">Путеводитель по объектам культурного наследия пгт Берёзово</span>
+    <span>© 2026</span>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="Наверх" title="Наверх">↑</button>
+
+<!-- Details Modal -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-box">
+    <button class="close" id="close" aria-label="Закрыть">×</button>
+    <img class="modal-photo" id="modalPhoto" src="" alt="">
+    <div class="kicker">Объект культурного наследия</div>
+    <h2 id="modalTitle"></h2>
+    <div class="meta" id="modalEra"></div>
+    <p id="modalText"></p>
+    <div class="modal-footer">
+      <div class="place" id="modalAddress"></div>
+      <a class="modal-map-btn" href="#map" id="modalGoMap">Посмотреть на карте ↓</a>
+    </div>
+  </div>
+</div>
+
+<!-- Lightbox Modal -->
+<div class="modal" id="lightbox" role="dialog" aria-modal="true">
+  <div class="modal-box lightbox-box">
+    <button class="close" id="closeLightbox" aria-label="Закрыть">×</button>
+    <img id="lightboxImg" src="" alt="">
+    <div class="lightbox-caption" id="lightboxCaption"></div>
+  </div>
+</div>
+
+<script>
+// Формат: [0: Название, 1: Категория, 2: Адрес, 3: Дата/век, 4: Краткое описание, 5: ID, 6: Полное описание, 7: Путь к фото]
+const items = [
+  ["Памятник А. Д. Меншикову", "Исторические и памятные места", "ул. Сенькина, исторический сквер", "1993 год", "Установлен 26 июня 1993 года к 400-летию Берёзова. Посвящён сподвижнику Петра I, умершему в ссылке в 1729 году.", 61, "Александр Данилович Меншиков после падения в немилость был отправлен вместе с семьёй в ссылку в Берёзово. Здесь он провёл последние годы жизни и умер в 1729 году. Бронзовый памятник установлен 26 июня 1993 года к 400-летию Берёзова.", "images/menshikov.jpg"],
+  ["Памятник первооткрывателям газа Западной Сибири и скважина Р-1", "Исторические и памятные места", "ул. Механическая", "21 сентября 1953 года", "Мемориальный комплекс «Скважина Р-1» посвящён открытию первого в Западной Сибири газового фонтана.", 76, "21 сентября 1953 года в Берёзово был открыт первый в Западной Сибири газовый фонтан — скважина давала около одного миллиона кубометров газа в сутки. Открытие месторождения стало поворотным событием для развития нефтегазовой отрасли региона. К 60-летию события открыт мемориальный комплекс «Скважина Р-1» с буровой вышкой и памятной стелой.", "images/gas-pioneers.jpg"],
+  ["Памятник Г. Е. Собянину", "Исторические и памятные места", "ул. Путилова, 54", "1944 год", "Бюст Героя Советского Союза Гавриила Епифановича Собянина, погибшего в боях за освобождение Прибалтики.", 73, "Гавриил Епифанович Собянин жил в Берёзово с 1918 года. Участвовал в Первой мировой и Великой Отечественной войнах, прославился как меткий снайпер. Был награждён орденом Красного Знамени и медалями. После гибели в декабре 1944 года ему посмертно присвоили звание Героя Советского Союза.", "images/sobyanin.jpg"],
+  ["Мемориал ВОВ «Скорбящая мать»", "Исторические и памятные места", "ул. Путилова, 54", "9 мая 1980 года", "Мемориал павшим в Великой Отечественной войне. На стелах — имена 311 участников; композицию завершает Вечный огонь.", 79, "Мемориал открыт 9 мая 1980 года к 35-й годовщине Победы. Центральная фигура — скульптурное изображение Матери-Родины под аркой с колоколом, по обе стороны — стелы с именами погибших воинов-земляков. Во время реконструкции добавили рельефные изображения орденов и медалей. Комплекс создан скульптором Н. В. Распоповым и архитектором С. П. Заварихиным.", "images/ww2-memorial.jpg"],
+  ["Памятник рыбакам Берёзовского района", "Исторические и памятные места", "Набережная / район речного вокзала", "Современный памятник", "Бронзовая скульптура рыбака с осетром — дань уважения труженикам рыбного промысла Обского Севера.", 80, "Памятник «Рыбакам Берёзовского района» посвящён представителям одной из главных традиционных отраслей Югры. В годы Великой Отечественной войны и послевоенные десятилетия рыбаки Берёзовского района обеспечивали страну ценной северной рыбой.", "images/fisherman.jpg"],
+  ["Скважина Р-1 (Мемориальная вышка)", "Исторические и памятные места", "ул. Механическая", "1953 год", "Историческая опорно-разведочная скважина, с которой началась эпоха большого сибирского газа.", 81, "Опорная скважина Р-1 в Берёзово вошла в историю как точка отсчёта газовой промышленности Западной Сибири. В сентябре 1953 года при испытании скважины произошёл мощный газоводяной выброс, подтвердивший богатейшие запасы углеводородов в недрах Югры.", "images/well-r1.jpg"],
+  ["Исторический сквер", "Объекты культурного наследия", "ул. Сенькина, исторический сквер", "XVIII век", "Память о знаменитых ссыльных: Александре Меншикове, графе Остермане и князьях Долгоруковых.", 11, "Исторический сквер — одно из памятных мест Берёзово, хранящее историю известных государственных деятелей, оказавшихся здесь в ссылке в XVIII веке. Здесь можно увидеть памятник Александру Меншикову, а также памятные знаки Андрею Остерману и князьям Долгоруковым.", ""],
+  ["Погост", "Объекты культурного наследия", "ул. Сенькина, 2А", "XVI — начало XX века", "Старинное кладбище при церкви Рождества Пресвятой Богородицы — часть исторического наследия старого Берёзова.", 15, "Старинный погост связан с духовной и культурной жизнью поселения. Он расположен при церкви Рождества Пресвятой Богородицы и датируется периодом с XVI до начала XX века. Здесь сохранилась память о нескольких поколениях жителей старого Берёзово.", ""],
+  ["Берёзовское городище", "Объекты культурного наследия", "Историческая часть посёлка, район Парка Победы", "1593 год", "Археологическая территория старого города: следы исторической застройки и укреплений.", 19, "Берёзовское городище связано с историей основания и развития одного из первых русских городов Югры. Берёзово было основано в 1593 году. Археологические следы исторической застройки и укреплений представляют особую ценность для изучения прошлого региона.", ""],
+  ["Амбар", "Исторические здания и сооружения", "ул. Путилова, 42", "Конец XIX века", "Перевезён в Берёзово из деревни Сухорукова в 2011 году. Уникальный образец деревянного зодчества до сих пор используется по назначению.", 24, "Старинный амбар ранее находился в деревне Сухорукова Ханты-Мансийского района. В 2011 году, после расформирования деревни и расселения жителей, постройку перевезли в Берёзово как уникальный образец деревянного зодчества. Амбар, как и прежде, используется по назначению.", ""],
+  ["Жилой дом", "Исторические здания и сооружения", "ул. Собянина, 32–34", "Вторая половина — конец XIX века", "Редкий сохранившийся хозяйственно-жилой комплекс у оврага Култычный и деревянного ряжевого моста.", 27, "Деревянная усадьба по улице Собянина, 32–34 — редкий в Берёзово сохранившийся хозяйственно-жилой комплекс. Одноэтажный рубленый дом имеет характерную конфигурацию «крюком», открытые бревенчатые стены и наличники с накладной резьбой.", ""],
+  ["Деревянный мост на ряжах", "Памятники архитектуры", "ул. Собянина, между домами 34 и 36", "XVIII век", "Редкий образец мостостроительного искусства. Длина — 50 м, ширина — 8 м; первоначально мост был частью оборонительной системы города-крепости.", 32, "Мост через овраг Култычный внесён в список культурно-исторического наследия регионального значения. Его конструкция основана на ряжах, или «городнях», опирающихся на края оврага, и деревянных сваях.", ""],
+  ["Дом купца К. В. Добровольского", "Памятники архитектуры", "ул. Собянина, 41", "1876 год", "Городская усадьба купца и мецената Ксенофонта Васильевича Добровольского; объект культурного наследия регионального значения.", 35, "Дом построил в 1876 году Ксенофонт Васильевич Добровольский — промышленник, почётный мировой судья, член губернского музея и меценат. После пожара 1993 года здание было тщательно воссоздано в 2017 году.", ""],
+  ["Церковно-приходская школа", "Памятники архитектуры", "ул. Ленина, 20", "1904 год", "Здание входит в комплекс Церкви Рождества Пресвятой Богородицы. Построено на пожертвование семьи Буториных; сегодня здесь располагается начальная школа.", 41, "Школа была построена в 1904 году на пожертвование семьи Буториных. С 1962 по 1992 годы здесь работала школа-восьмилетка; сегодня действует начальная школа.", ""],
+  ["Церковь Рождества Пресвятой Богородицы", "Памятники архитектуры", "ул. Сенькина, 12", "Конец XVIII — начало XIX века", "Каменный храм на высоком берегу Северной Сосьвы — одна из главных архитектурных доминант Берёзова.", 45, "Церковь Рождества Пресвятой Богородицы — один из главных архитектурных и духовных символов Берёзово. Каменный храм возведён на высоком берегу Северной Сосьвы. В 1998–2004 годах проводились реставрационные работы.", ""],
+  ["Церковь Богоявления Господня", "Памятники архитектуры", "ул. Панкова, 12", "1802 год", "Кирпичная тёплая церковь, построенная в Старом Берёзово на средства прихожан. Сохранились стены храма, трапезной и часть колокольни.", 53, "В 1802 году в селе Старое Берёзово на средства прихожан вместо старой деревянной Спасо-Преображенской церкви построили новую кирпичную тёплую Богоявленскую церковь.", ""],
+  ["Здание городского казначейского управления", "Памятники архитектуры", "ул. Собянина, 43", "Конец XIX века", "Построено для городского казначейства. Сочетает поздний классицизм и традиционное деревянное зодчество; единственное сохранившееся административное здание дореволюционного Берёзова.", 57, "Историческое здание конца XIX века было построено для размещения городского казначейства и связано с административной и финансовой жизнью поселения дореволюционного периода.", ""],
+  ["Символическая могила княжны М. А. Меншиковой", "Исторические и памятные места", "ул. Сенькина, 12А", "1729 год", "Памятное место, связанное с Марией Александровной Меншиковой, старшей дочерью Александра Меншикова.", 64, "Мария Александровна вместе с отцом находилась в ссылке в Берёзово с 1728 года и скончалась в 1729 году. Сегодня символическую могилу можно увидеть в историческом сквере.", ""],
+  ["Памятные знаки графу А. Остерману и князьям Долгоруковым", "Исторические и памятные места", "ул. Сенькина, исторический сквер", "XVIII век / 2008 год", "Мемориалы, посвящённые государственным деятелям XVIII века, отбывавшим ссылку в Берёзово.", 67, "Памятные знаки в Историческом сквере увековечивают память вице-канцлера Андрея Ивановича Остермана (установлен в 2008 году) и семьи князя Алексея Григорьевича Долгорукова, сосланных в Берёзов в XVIII столетии.", ""]
+];
+
+const symbols = ["✧","✺","★","♧","⌖","⚙","✥","✝","⌂","▤","⌂","╱","⌂","▥","♜","♜","▦","✥","✧"];
+const cards = document.getElementById('cards');
+const moreWrap = document.getElementById('moreWrap');
+const toggleMoreBtn = document.getElementById('toggleMore');
+
+let current = 'Все';
+let showAll = false;
+const INITIAL_LIMIT = 6;
+
+function render() {
+  const q = document.getElementById('search').value.toLowerCase().trim();
+  const filtered = items
+    .map((x, i) => ({ ...x, i }))
+    .filter(x => (current === 'Все' || x[1] === current) && [x[0], x[2], x[3], x[4], x[6]].join(' ').toLowerCase().includes(q));
+
+  const isFiltered = current !== 'Все' || q.length > 0;
+  const visible = (showAll || isFiltered) ? filtered : filtered.slice(0, INITIAL_LIMIT);
+
+  cards.innerHTML = visible.length
+    ? visible.map(x => {
+      const hasPhoto = Boolean(x[7]);
+      const visualContent = hasPhoto
+        ? `<img src="${x[7]}" alt="${x[0]}" loading="lazy"><span class="photo-badge">Фото</span><span class="visual-no">${String(x.i + 1).padStart(2, '0')}</span>`
+        : `<span class="visual-symbol">${symbols[x.i] || '⌂'}</span><span class="visual-no">${String(x.i + 1).padStart(2, '0')}</span>`;
+
+      return `
+      <article class="card">
+        <div class="card-visual ${hasPhoto ? 'has-photo' : ''}">
+          ${visualContent}
+        </div>
+        <div class="card-body">
+          <div class="tag">${x[1]}</div>
+          <h3>${x[0]}</h3>
+          <p class="desc">${x[4]}</p>
+          <div class="card-foot">
+            <span class="address">${x[2]}<br><strong>${x[3]}</strong></span>
+            <button class="details" data-index="${x.i}">Подробнее ↗</button>
+          </div>
+        </div>
+      </article>`;
+    }).join('')
+    : '<div class="empty">Ничего не найдено. Попробуйте изменить поисковый запрос или фильтр.</div>';
+
+  if (!isFiltered && filtered.length > INITIAL_LIMIT) {
+    moreWrap.style.display = 'block';
+    toggleMoreBtn.textContent = showAll ? 'Свернуть список' : `Показать все объекты (${filtered.length})`;
+  } else {
+    moreWrap.style.display = 'none';
+  }
+}
+
+toggleMoreBtn.addEventListener('click', () => {
+  showAll = !showAll;
+  render();
+  if (!showAll) {
+    document.getElementById('places').scrollIntoView({ behavior: 'smooth' });
+  }
+});
+
+document.getElementById('filters').addEventListener('click', e => {
+  const b = e.target.closest('button[data-filter]');
+  if (!b) return;
+  current = b.dataset.filter;
+  document.querySelectorAll('.filter').forEach(x => x.classList.toggle('active', x === b));
+  render();
+});
+
+document.getElementById('search').addEventListener('input', render);
+
+// Details Modal
+const modal = document.getElementById('modal');
+const modalPhoto = document.getElementById('modalPhoto');
+
+cards.addEventListener('click', e => {
+  const b = e.target.closest('[data-index]');
+  if (!b) return;
+  const x = items[+b.dataset.index];
+  document.getElementById('modalTitle').textContent = x[0];
+  document.getElementById('modalEra').textContent = x[3] + ' · ' + x[1];
+  document.getElementById('modalText').textContent = x[6];
+  document.getElementById('modalAddress').textContent = 'Адрес: ' + x[2];
+
+  if (x[7]) {
+    modalPhoto.src = x[7];
+    modalPhoto.alt = x[0];
+    modalPhoto.classList.add('visible');
+  } else {
+    modalPhoto.classList.remove('visible');
+    modalPhoto.src = '';
+  }
+
+  modal.classList.add('open');
+  document.body.style.overflow = 'hidden';
+});
+
+function closeModal() {
+  modal.classList.remove('open');
+  document.body.style.overflow = '';
+}
+document.getElementById('close').addEventListener('click', closeModal);
+document.getElementById('modalGoMap').addEventListener('click', closeModal);
+modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+
+// Gallery Lightbox
+const lightbox = document.getElementById('lightbox');
+const lightboxImg = document.getElementById('lightboxImg');
+const lightboxCaption = document.getElementById('lightboxCaption');
+
+document.getElementById('galleryGrid').addEventListener('click', e => {
+  const item = e.target.closest('.gallery-item');
+  if (!item) return;
+  lightboxImg.src = item.dataset.src;
+  lightboxImg.alt = item.dataset.caption;
+  lightboxCaption.textContent = item.dataset.caption;
+  lightbox.classList.add('open');
+  document.body.style.overflow = 'hidden';
+});
+
+function closeLightbox() {
+  lightbox.classList.remove('open');
+  document.body.style.overflow = '';
+}
+document.getElementById('closeLightbox').addEventListener('click', closeLightbox);
+lightbox.addEventListener('click', e => { if (e.target === lightbox) closeLightbox(); });
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    closeModal();
+    closeLightbox();
+  }
+});
+
+// Mobile menu
+const burger = document.getElementById('burger');
+const navlinks = document.getElementById('navlinks');
+burger.addEventListener('click', () => navlinks.classList.toggle('open'));
+navlinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navlinks.classList.remove('open')));
+
+// Back to top
+const toTop = document.getElementById('toTop');
+window.addEventListener('scroll', () => {
+  toTop.classList.toggle('show', window.scrollY > 500);
+});
+toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+render();
+</script>
+</body>
+</html>
